@@ -1,0 +1,180 @@
+version: '3.8'
+
+services:
+  # OneOS Shell (Next.js frontend)
+  oneos-shell:
+    build:
+      context: ./shell
+      dockerfile: Dockerfile
+    ports:
+      - "3003:3000"
+    environment:
+      - NODE_ENV=production
+      - ANTHROPIC_API_KEY=${ANTHROPIC_API_KEY}
+      - SOVEREIGN_MODEL=${SOVEREIGN_MODEL:-llama3.2:3b}
+      - SOVEREIGN_MODE=${SOVEREIGN_MODE:-hybrid}
+      - DATABASE_URL=postgresql://oneos:oneos_sovereign@postgres:5432/oneos
+      - REDIS_URL=redis://redis:6379
+      - WEAVIATE_URL=http://weaviate:8080
+      - NEO4J_URL=bolt://neo4j:7687
+      - NEO4J_USER=neo4j
+      - NEO4J_PASSWORD=oneos_sovereign
+      - SOVEREIGN_MCP_URL=http://host.docker.internal:3100
+    depends_on:
+      - postgres
+      - redis
+      - weaviate
+      - ollama
+    networks:
+      - oneos-net
+    restart: unless-stopped
+
+  # Ollama (Local AI inference)
+  ollama:
+    image: ollama/ollama:latest
+    ports:
+      - "11434:11434"
+    volumes:
+      - ollama-data:/root/.ollama
+    environment:
+      - OLLAMA_HOST=0.0.0.0
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - capabilities: [gpu] # Remove if no GPU available
+    networks:
+      - oneos-net
+    restart: unless-stopped
+
+  # PostgreSQL (Primary database)
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: oneos
+      POSTGRES_USER: oneos
+      POSTGRES_PASSWORD: oneos_sovereign
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+    ports:
+      - "5433:5432"
+    networks:
+      - oneos-net
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U oneos"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+
+  # Redis (Caching and pub/sub)
+  redis:
+    image: redis:7-alpine
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis-data:/data
+    networks:
+      - oneos-net
+    restart: unless-stopped
+    command: redis-server --appendonly yes
+
+  # Weaviate (Vector database for AI memory)
+  weaviate:
+    image: semitechnologies/weaviate:1.24.1
+    ports:
+      - "8085:8080"
+    environment:
+      QUERY_DEFAULTS_LIMIT: 25
+      AUTHENTICATION_ANONYMOUS_ACCESS_ENABLED: 'true'
+      PERSISTENCE_DATA_PATH: '/var/lib/weaviate'
+      ENABLE_MODULES: 'text2vec-ollama'
+      DEFAULT_VECTORIZER_MODULE: 'text2vec-ollama'
+      TEXT2VEC_OLLAMA_API_ENDPOINT: 'http://ollama:11434'
+    volumes:
+      - weaviate-data:/var/lib/weaviate
+    networks:
+      - oneos-net
+    restart: unless-stopped
+    depends_on:
+      - ollama
+
+  # Neo4j (Graph database for relationships)
+  neo4j:
+    image: neo4j:5-community
+    ports:
+      - "7474:7474"
+      - "7687:7687"
+    environment:
+      NEO4J_AUTH: neo4j/oneos_sovereign
+      NEO4J_PLUGINS: '["apoc"]'
+      NEO4J_apoc_export_file_enabled: 'true'
+      NEO4J_apoc_import_file_enabled: 'true'
+    volumes:
+      - neo4j-data:/data
+      - neo4j-logs:/logs
+    networks:
+      - oneos-net
+    restart: unless-stopped
+
+  # Prometheus (Monitoring)
+  prometheus:
+    image: prom/prometheus:v2.45.0
+    ports:
+      - "9090:9090"
+    volumes:
+      - ./monitoring/prometheus.yml:/etc/prometheus/prometheus.yml
+      - prometheus-data:/prometheus
+    command:
+      - '--config.file=/etc/prometheus/prometheus.yml'
+      - '--storage.tsdb.path=/prometheus'
+      - '--web.console.libraries=/etc/prometheus/console_libraries'
+      - '--web.console.templates=/etc/prometheus/consoles'
+      - '--storage.tsdb.retention.time=200h'
+      - '--web.enable-lifecycle'
+    networks:
+      - oneos-net
+    restart: unless-stopped
+
+  # Grafana (Dashboard)
+  grafana:
+    image: grafana/grafana:10.1.0
+    ports:
+      - "3001:3000"
+    environment:
+      - GF_SECURITY_ADMIN_PASSWORD=oneos_admin
+      - GF_USERS_ALLOW_SIGN_UP=false
+    volumes:
+      - grafana-data:/var/lib/grafana
+      - ./monitoring/grafana/dashboards:/etc/grafana/provisioning/dashboards
+      - ./monitoring/grafana/datasources:/etc/grafana/provisioning/datasources
+    networks:
+      - oneos-net
+    restart: unless-stopped
+    depends_on:
+      - prometheus
+
+volumes:
+  ollama-data:
+    driver: local
+  postgres-data:
+    driver: local  
+  redis-data:
+    driver: local
+  weaviate-data:
+    driver: local
+  neo4j-data:
+    driver: local
+  neo4j-logs:
+    driver: local
+  prometheus-data:
+    driver: local
+  grafana-data:
+    driver: local
+
+networks:
+  oneos-net:
+    driver: bridge
+    ipam:
+      config:
+        - subnet: 172.20.0.0/16

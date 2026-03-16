@@ -1,0 +1,27 @@
+{
+  "name": "oneos",
+  "version": "0.1.0",
+  "private": true,
+  "workspaces": [
+    "shell",
+    "kernel",
+    "absorption",
+    "governance",
+    "identity",
+    "agents"
+  ],
+  "scripts": {
+    "dev": "turbo run dev",
+    "build": "turbo run build",
+    "start": "turbo run start",
+    "lint": "turbo run lint",
+    "docker:up": "docker-compose up -d",
+    "docker:down": "docker-compose down",
+    "cluster:deploy": "kubectl apply -f deploy/k3s/",
+    "setup": "npm install && docker-compose up -d && docker exec oneos-ollama ollama pull llama3.2:3b"
+  },
+  "devDependencies": {
+    "turbo": "^1.12.0",
+    "typescript": "^5.3.0"
+  }
+}
