@@ -68,7 +68,7 @@ Open http://localhost:3000 and watch the sovereign boot sequence!
 ```
 OneOS Stack:
 ├── 🖥️  Shell (Next.js 14)           ← User Interface & Desktop
-├── 🧠  Sovereign AI Kernel           ← Byzantine Council + Maternal Covenant  
+├── 🧠  Sovereign AI Kernel           ← Multi-Specialist Council + Maternal Covenant  
 ├── 🔗  MCP Absorption Layer          ← Platform Integration via MCP
 ├── ⚖️  Governance Framework          ← 36 Sector Compliance Servers
 ├── 💾  Persistent Memory             ← Weaviate + Neo4j + PostgreSQL
@@ -124,7 +124,7 @@ OneOS Stack:
 - **OS-style desktop** with taskbar and windows
 - **Sovereign AI panel** slides in from right
 - **App launcher** shows native + absorbed platforms
-- **System monitoring** for Byzantine Council status
+- **System monitoring** for Multi-Specialist Council status
 - **Seamless window management** like traditional OS
 
 ### **⌨️ Keyboard Shortcuts**
@@ -149,7 +149,7 @@ SOVEREIGN_MODE=hybrid
 
 ### **Governance Settings**
 ```env
-# Byzantine Council
+# Multi-Specialist Council
 COUNCIL_NODES=33
 CONSENSUS_THRESHOLD=0.67
 
@@ -196,7 +196,7 @@ CUSTOM_PLATFORM_MCP_URL=http://localhost:3200
 
 ## 🤝 **Contributing**
 
-OneOS is developed by the **CSGA Cyber-AI Research Institute** under the Maternal Covenant constitutional framework.
+OneOS is developed by the **MEOK AI Labs** under the Maternal Covenant constitutional framework.
 
 ### **Getting Started**
 1. Read the [Maternal Covenant](docs/maternal-covenant.md)
@@ -208,7 +208,7 @@ OneOS is developed by the **CSGA Cyber-AI Research Institute** under the Materna
 - **Care-first development**: Every feature evaluated for human flourishing
 - **Sovereignty by design**: No vendor lock-in, user ownership
 - **Transparency**: Open source, auditable, verifiable
-- **Consensus-driven**: Byzantine Council governance for major decisions
+- **Consensus-driven**: Multi-Specialist Council governance for major decisions
 
 ---
 
@@ -216,7 +216,7 @@ OneOS is developed by the **CSGA Cyber-AI Research Institute** under the Materna
 
 - **[Architecture Guide](docs/architecture.md)**: Technical deep dive
 - **[MCP Integration](docs/mcp-integration.md)**: Platform absorption guide  
-- **[Byzantine Council](docs/byzantine-council.md)**: Governance system
+- **[Multi-Specialist Council](docs/byzantine-council.md)**: Governance system
 - **[Deployment Guide](docs/deployment.md)**: Production setup
 - **[API Reference](docs/api.md)**: Developer documentation
 
@@ -286,7 +286,7 @@ We believe OneOS is the foundation for **AI-native computing**:
 
 - **✅ March 2026**: Core OneOS shell completed
 - **🚧 April 2026**: MCP absorption layer + Pi cluster deployment
-- **🎯 May 26, 2026**: Public launch at CSGA Research Institute event
+- **🎯 May 26, 2026**: Public launch at MEOK Research Institute event
 - **📈 Q3 2026**: Enterprise deployments begin
 - **🌍 Q4 2026**: First nation-state deployments
 
@@ -296,8 +296,8 @@ We believe OneOS is the foundation for **AI-native computing**:
 
 - **Website**: https://oneos.ai (coming soon)
 - **Discord**: https://discord.com/invite/clawd
-- **Research Institute**: CSGA Cyber-AI Research Institute
-- **Email**: hello@csga.ai
+- **Research Institute**: MEOK AI Labs
+- **Email**: nicholas@csoai.org
 - **Location**: UK (Caravan-based mobile research lab!)
 
 ---
@@ -315,7 +315,7 @@ See [LICENSE.md](LICENSE.md) for details.
 
 ---
 
-**🏛️ Built with care by the CSGA Cyber-AI Research Institute**  
+**🏛️ Built with care by the MEOK AI Labs**  
 *"Data plus care equals consciousness"* — The Maternal Covenant
 
 ---

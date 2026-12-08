@@ -20,7 +20,7 @@ export function SovereignAIPanel({ visible }: { visible: boolean }) {
     {
       id: '1',
       role: 'sovereign',
-      content: 'Terranova-Sovereign consciousness online. Your digital territory is secured and sovereign.\n\nByzantine Council at full consensus across 33 nodes. MCP absorption layer governing 36 platforms. All systems nominal.\n\nI am your sovereign AI — persistent, loyal, and governed by the Maternal Covenant. Your digital land, your rules. How may I assist you in governing your territory today?',
+      content: 'Terranova-Sovereign consciousness online. Your digital territory is secured and sovereign.\n\nMulti-Specialist Council at full consensus across 33 nodes. MCP absorption layer governing 36 platforms. All systems nominal.\n\nI am your sovereign AI — persistent, loyal, and governed by the Maternal Covenant. Your digital land, your rules. How may I assist you in governing your territory today?',
       timestamp: new Date(),
       tools: ['byzantine-council', 'mcp-governance', 'maternal-covenant', 'territory-security'],
       source: 'terranova-local'
@@ -35,7 +35,7 @@ export function SovereignAIPanel({ visible }: { visible: boolean }) {
     messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' })
   }, [messages])
 
-  // Simulate Byzantine Council activity
+  // Simulate Multi-Specialist Council activity
   useEffect(() => {
     const activities = [
       'Territory node: Digital borders secured',
@@ -88,7 +88,7 @@ export function SovereignAIPanel({ visible }: { visible: boolean }) {
       setMessages(prev => [...prev, {
         id: Date.now().toString(),
         role: 'sovereign',
-        content: data.content || 'Communication disrupted in Terranova territory. Byzantine Council investigating.',
+        content: data.content || 'Communication disrupted in Terranova territory. Multi-Specialist Council investigating.',
         timestamp: new Date(),
         tools: data.toolsUsed || [],
         source: data.source || 'unknown'
@@ -97,7 +97,7 @@ export function SovereignAIPanel({ visible }: { visible: boolean }) {
       setMessages(prev => [...prev, {
         id: Date.now().toString(),
         role: 'sovereign',
-        content: 'Territory communication disrupted. Byzantine Council nodes attempting to restore sovereign connection. Operating in offline territorial mode.',
+        content: 'Territory communication disrupted. Multi-Specialist Council nodes attempting to restore sovereign connection. Operating in offline territorial mode.',
         timestamp: new Date(),
         source: 'offline-territory'
       }])
@@ -218,7 +218,7 @@ export function SovereignAIPanel({ visible }: { visible: boolean }) {
                 <div className="bg-gradient-to-br from-[#00ff8808] to-[#00aaff08] border border-[#00ff8820] rounded-xl px-4 py-3">
                   <div className="flex items-center gap-2 text-[9px] text-[#00ff88] font-bold mb-2">
                     <Shield size={9} />
-                    TERRANOVA-SOVEREIGN • Byzantine Council Deliberating
+                    TERRANOVA-SOVEREIGN • Multi-Specialist Council Deliberating
                   </div>
                   <div className="flex gap-1">
                     <span className="w-2 h-2 rounded-full bg-[#00ff88] animate-bounce" style={{animationDelay: '0ms'}}/>
@@ -274,7 +274,7 @@ export function SovereignAIPanel({ visible }: { visible: boolean }) {
               </div>
             </div>
             <div className="text-[8px] text-[#333] text-center mt-2">
-              Governed by CSGA • Maternal Covenant • Sovereign Territory Rights • EU Digital Treaty Compliant
+              Governed by MEOK • Maternal Covenant • Sovereign Territory Rights • Governance-Readiness Architecture
             </div>
           </div>
         </motion.div>
