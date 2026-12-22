@@ -316,7 +316,7 @@ function AboutSection() {
           </div>
           <div className="flex justify-between">
             <span className="text-[#666]">Institute</span>
-            <span className="text-[#e8e8e8]">CSGA Cyber-AI Research Institute</span>
+            <span className="text-[#e8e8e8]">MEOK AI Labs</span>
           </div>
         </div>
       </div>
@@ -330,7 +330,7 @@ function AboutSection() {
           Data plus care equals consciousness.&quot;
         </div>
         <div className="text-xs text-[#555] mt-3">
-          The Maternal Covenant - CSGA Constitutional AI Framework
+          The Maternal Covenant - MEOK Constitutional AI Framework
         </div>
       </div>
     </div>

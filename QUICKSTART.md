@@ -28,7 +28,7 @@ open http://localhost:3000
 
 ### **1. Boot Sequence**
 - Maternal Covenant loading
-- Byzantine Council initialization (33 nodes)
+- Multi-Specialist Council initialization (33 nodes)
 - MCP absorption layer activation
 - Sovereign AI kernel ready
 
@@ -40,7 +40,7 @@ open http://localhost:3000
 
 ### **3. Sovereign AI Panel**
 - Slides in from right when activated
-- **Byzantine Council activity** ticker
+- **Multi-Specialist Council activity** ticker
 - **Chat interface** with your sovereign AI
 - **Tool usage** indicators
 
@@ -79,7 +79,7 @@ ANTHROPIC_API_KEY=your_key_here
 
 ### **🏛️ Governance**
 ```env
-# Byzantine Council settings
+# Multi-Specialist Council settings
 COUNCIL_NODES=33
 CONSENSUS_THRESHOLD=0.67
 
@@ -94,7 +94,7 @@ CARE_THRESHOLD=0.85
 ### **🏠 Desktop Experience**
 - **Window management**: Drag, resize, minimize, maximize
 - **Multi-app operation**: Multiple windows open simultaneously  
-- **System monitoring**: Real-time Byzantine Council + MCP status
+- **System monitoring**: Real-time Multi-Specialist Council + MCP status
 - **Notification rail**: System alerts and activity (right edge)
 
 ### **🧠 Sovereign AI Features**
@@ -186,7 +186,7 @@ docker-compose up -d
 - **Discord**: https://discord.com/invite/clawd
 - **GitHub Issues**: Report bugs and feature requests
 - **Documentation**: Full guides in `/docs` folder
-- **Email**: hello@csga.ai
+- **Email**: nicholas@csoai.org
 
 ---
 

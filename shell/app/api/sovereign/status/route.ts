@@ -72,7 +72,7 @@ export async function GET() {
     const status = {
       timestamp: new Date().toISOString(),
 
-      // Byzantine Council status - use real data if available
+      // Multi-Specialist Council status - use real data if available
       councilNodes: mcpToolsData?.councilNodes ?? mcpData?.councilNodes ?? 33,
       councilStatus: mcpToolsData?.councilStatus ?? mcpData?.status ?? 'consensus',
       consensusThreshold: 0.67,
@@ -144,7 +144,7 @@ export async function GET() {
       sovereignMode: process.env.SOVEREIGN_MODE || 'hybrid',
       version: '0.1.0',
       build: '2026.03.16',
-      institute: 'CSGA Cyber-AI Research Institute',
+      institute: 'MEOK AI Labs',
 
       // Capabilities Matrix
       capabilities: {

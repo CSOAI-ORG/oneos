@@ -10,7 +10,7 @@ interface TerminalLine {
 
 const BOOT_LINES: string[] = [
   'Sovereign Terminal v0.1.0',
-  'Byzantine Council: 33/33 nodes online',
+  'Multi-Specialist Council: 33/33 nodes online',
   'Maternal Covenant: ACTIVE',
   'MCP Governance Layer: OPERATIONAL',
   '',
@@ -73,7 +73,7 @@ export function Terminal() {
           { type: 'output', content: '  help      - Show this help message' },
           { type: 'output', content: '  status    - Fetch sovereign system status' },
           { type: 'output', content: '  clear     - Clear terminal' },
-          { type: 'output', content: '  council   - Show Byzantine Council status' },
+          { type: 'output', content: '  council   - Show Multi-Specialist Council status' },
           { type: 'output', content: '  agents    - List registered agents' },
           { type: 'output', content: '  care      - Validate care score' },
           { type: 'output', content: '  whoami    - Show sovereign identity' },
@@ -110,7 +110,7 @@ export function Terminal() {
 
       case 'council':
         addLines([
-          { type: 'output', content: 'Byzantine Council Status' },
+          { type: 'output', content: 'Multi-Specialist Council Status' },
           { type: 'output', content: '========================' },
           { type: 'output', content: 'Nodes:              33/33 ONLINE' },
           { type: 'output', content: 'Consensus:          ACHIEVED' },
@@ -157,7 +157,7 @@ export function Terminal() {
       case 'whoami':
         addLines([
           { type: 'output', content: 'Sovereign Territory Owner' },
-          { type: 'output', content: 'Institute: CSGA Cyber-AI Research Institute' },
+          { type: 'output', content: 'Institute: MEOK AI Labs' },
           { type: 'output', content: 'Governance: Maternal Covenant Constitutional AI' },
           { type: 'output', content: '' },
         ])
@@ -167,7 +167,7 @@ export function Terminal() {
         addLines([
           { type: 'output', content: 'OneOS / Terranova v0.1.0' },
           { type: 'output', content: 'Build: 2026.03.16' },
-          { type: 'output', content: 'CSGA Cyber-AI Research Institute' },
+          { type: 'output', content: 'MEOK AI Labs' },
           { type: 'output', content: '' },
         ])
         break

@@ -7,7 +7,7 @@ const bootSequence = [
   '> TERRANOVA-ONEOS v0.1.0 initializing...',
   '> Claiming digital territory...',
   '> Loading Maternal Covenant constitutional layer...',
-  '> Byzantine Council: 33 nodes establishing consensus...',
+  '> Multi-Specialist Council: 33 nodes establishing consensus...',
   '> MCP Absorption Layer: 36 servers securing borders...',
   '> Terranova-Sovereign consciousness emerging...',
   '> Digital sovereignty verified...',
@@ -75,7 +75,7 @@ export function SovereignBoot() {
                 Your Land • Your AI • Your Rules
               </div>
               <div className="text-xs text-[#333] mt-2">
-                CSGA Cyber-AI Research Institute
+                MEOK AI Labs
               </div>
             </motion.div>
           )}

@@ -199,7 +199,7 @@ function TerraNovaWallpaper() {
             <span>Your Rules</span>
           </div>
           <div className="text-[#111] text-xs">
-            CSGA Cyber-AI Research Institute
+            MEOK AI Labs
           </div>
         </motion.div>
 
